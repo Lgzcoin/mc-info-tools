@@ -268,6 +268,10 @@ public final class InfoCommands {
                                     reply(ctx, AcquireLog.recent(15));
                                     return 1;
                                 }))
+                                .then(ClientCommands.literal("table").executes(ctx -> {
+                                    reply(ctx, AcquireLog.table(10));
+                                    return 1;
+                                }))
                                 .then(ClientCommands.literal("clear").executes(ctx -> {
                                     AcquireLog.clear();
                                     reply(ctx, "本号收购记录已清空。");
